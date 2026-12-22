@@ -1,7 +1,7 @@
 {
  "name": "Soirée jeux",
  "short_name": "Soirée jeux",
- "description": "15 jeux de soirée sur un seul téléphone",
+ "description": "20 jeux de soirée sur un seul téléphone",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
