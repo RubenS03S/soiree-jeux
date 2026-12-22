@@ -141,13 +141,13 @@ body.trois{background:#07050a!important}.trois .g-manoir{background:none}.g-mano
 #sub{position:fixed;z-index:5;left:0;right:0;top:128px;padding:0 24px;text-align:center;font:700 21px/1.35 Cinzel,Georgia,serif;color:#fdf1d8;text-shadow:0 2px 3px #000,0 0 18px #000,0 0 30px #000;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none;text-wrap:balance}#sub.on{opacity:1;transform:none}
 .nuit{flex:1;display:grid;place-content:center;gap:16px;text-align:center;margin:0 -16px;padding:20px 26px;background:#0d0b20}.nuit::before{content:"";width:96px;height:96px;border-radius:50%;margin:auto;box-shadow:inset -22px -12px 0 #f5e6bf;animation:float 2.500s ease-in-out infinite alternate}
 .head .tt{display:flex;align-items:center;gap:12px}.head img{width:clamp(62px,18vw,96px);border-radius:24%;flex:none}.head h1{font-size:clamp(36px,10.500vw,76px)}
-#splash{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#221f45;animation:adieu .45s 1.150s forwards}#splash img{width:min(52vw,230px);animation:logo .9s cubic-bezier(.2,1.500,.4,1) backwards}@keyframes logo{from{opacity:0;transform:scale(.3) rotate(-40deg)}}@keyframes adieu{to{opacity:0;visibility:hidden}}
+#splash{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#3f1cc4;animation:adieu .45s 1.150s forwards}#splash img{width:min(52vw,230px);animation:logo .9s cubic-bezier(.2,1.500,.4,1) backwards}@keyframes logo{from{opacity:0;transform:scale(.3) rotate(-40deg)}}@keyframes adieu{to{opacity:0;visibility:hidden}}
 .tag{font-size:13px;font-weight:700;background:var(--ac);color:var(--ak);padding:3px 9px;border-radius:9px;align-self:start}
 .inst{max-width:1048px!important;margin:0 auto 14px;background:#14606a;color:#fff;border-radius:18px;padding:14px 16px!important;width:calc(100% - 32px);display:grid;gap:8px}.inst ol{margin:0;padding-left:1.2em}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<div id="splash" aria-hidden="true"><img src="icones/logo.svg" alt=""></div><canvas id="c3" hidden aria-hidden="true"></canvas><div id="sub" aria-live="polite"></div>
+<div id="splash" aria-hidden="true"><img src="icones/logo.webp" alt=""></div><canvas id="c3" hidden aria-hidden="true"></canvas><div id="sub" aria-live="polite"></div>
 <div id="app" style="height:100%"></div>
 <script src="contenu.js"></script><script src="voix.js"></script>
 <script>
@@ -539,7 +539,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(!route)r
 if(HEB&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const invite=()=>!HEB||INSTALLE?'':`<section class="inst"><b>Installe l’appli sur ton téléphone</b>${inst?b('_installer','Installer','','go'):/iPhone|iPad|Mac/.test(navigator.userAgent)?'<ol><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager.</li><li>Choisis « Sur l’écran d’accueil ».</li></ol>':'<ol><li>Ouvre le menu de Chrome, en haut à droite.</li><li>Choisis « Ajouter à l’écran d’accueil » ou « Installer ».</li></ol>'}</section>`;
 function home(){const f=S.f,n=names();
- return`<div class="home"><header class="head"><div class="tt"><img src="icones/logo.svg" alt=""><h1>Soirée jeux</h1></div><button class="who" data-a="_players" aria-label="${n.length} joueurs, modifier">${n.slice(0,3).map((x,i)=>`<i style="background:${AV[i]}">${esc(x[0].toUpperCase())}</i>`).join('')}<i style="background:var(--up);color:var(--ink)">${n.length>3?'+'+(n.length-3):'+'}</i></button></header>
+ return`<div class="home"><header class="head"><div class="tt"><img src="icones/logo.webp" alt=""><h1>Soirée jeux</h1></div><button class="who" data-a="_players" aria-label="${n.length} joueurs, modifier">${n.slice(0,3).map((x,i)=>`<i style="background:${AV[i]}">${esc(x[0].toUpperCase())}</i>`).join('')}<i style="background:var(--up);color:var(--ink)">${n.length>3?'+'+(n.length-3):'+'}</i></button></header>
  <section class="bar"><div class="scroll">${['Tous','Bluff','Équipes','Rapides','Discussion'].map(c=>b('_f',c,c,'chip',`aria-pressed="${c==f}"`)).join('')}</div>${b('_rand','Tirer un jeu au sort')}</section>
  ${invite()}<section class="grid">${G.filter(g=>f=='Tous'||g.cat==f).map(poster).join('')}</section></div>`}
 function players(){return`<div class="stage">${top('Les joueurs')}<main><p>Mettez les vrais prénoms, ils restent enregistrés sur ce téléphone.</p><div class="list">${S.p.map((n,i)=>`<div class="row"><input type="text" id="p${i}" data-p="${i}" maxlength="16" autocomplete="off" aria-label="Joueur ${i+1}" value="${esc(n)}">${b('_del','×',i,'ic',`aria-label="Retirer le joueur ${i+1}" style="font-size:26px"`)}</div>`).join('')}</div>${b('_add','Ajouter un joueur','','alt',S.p.length>19?'disabled':'')}${foot(b('_home','C’est bon'))}</main></div>`}
